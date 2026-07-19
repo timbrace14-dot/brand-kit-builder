@@ -1,0 +1,220 @@
+<!--
+  LAYOUT VARIANTS
+
+  template.html ships with HERO VARIANT A and the standard section layouts.
+  Swap in a different variant so the finished kit does not have the same silhouette
+  as every other kit built with this skill.
+
+  Pick the variant that matches the design direction chosen in phase 0.
+  Copy the block, paste it over the marked region in template.html, delete the rest.
+
+  Mapping, as a starting point rather than a rule:
+    Editorial contrast  → Hero A, Palette A, Cards A
+    Warm studio minimal → Hero C, Palette B, Cards B
+    Hard brutalist      → Hero B, Palette C, Cards C
+    Soft premium        → Hero C, Palette B, Cards B
+    Bold creator        → Hero D, Palette C, Cards C
+    Technical precision → Hero E, Palette D, Cards A
+-->
+
+
+<!-- ==========================================================
+     HERO VARIANTS — replace the <div class="hero"> block
+     ========================================================== -->
+
+<!-- HERO A, stacked display. Big caps line, contrast italic beneath.
+     Loud and authority-led. Needs a two-font system. -->
+<div class="hero" id="identity">
+  <div class="hero-eyebrow">Brand kit &amp; editing SOP, v1.0, {{MONTH_YEAR}}</div>
+  <h1 class="hero-h1">{{BRAND_NAME}}
+    <span class="hero-italic">{{HERO_ITALIC_LINE}}</span>
+  </h1>
+  <div class="hero-meta">
+    <!-- REPEAT:HERO_META -->
+    <div class="hero-meta-item">{{META_LABEL}}<span>{{META_VALUE}}</span></div>
+    <!-- /REPEAT:HERO_META -->
+  </div>
+</div>
+
+
+<!-- HERO B, full-bleed type. Brand name fills the frame edge to edge, cropped.
+     Brutalist. Single typeface. No italic line. -->
+<style>
+  .hero-b { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 6rem 2rem 3rem; max-width: 1400px; margin: 0 auto; }
+  .hero-b-name { font-weight: 900; font-size: clamp(64px, 19vw, 300px); letter-spacing: -0.05em; text-transform: uppercase; line-height: 0.82; color: var(--fg); }
+  .hero-b-strip { display: flex; justify-content: space-between; border-top: 2px solid var(--fg); padding-top: 1rem; flex-wrap: wrap; gap: 1rem; }
+  .hero-b-strip div { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fg); }
+</style>
+<div class="hero-b" id="identity">
+  <div style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent)">Brand kit &amp; editing SOP / v1.0 / {{MONTH_YEAR}}</div>
+  <div class="hero-b-name">{{BRAND_NAME}}</div>
+  <div class="hero-b-strip">
+    <!-- REPEAT:HERO_META --><div>{{META_LABEL}} — {{META_VALUE}}</div><!-- /REPEAT:HERO_META -->
+  </div>
+</div>
+
+
+<!-- HERO C, quiet centred. Small type, enormous space, sentence case.
+     Studio minimal and soft premium. Restraint is the message. -->
+<style>
+  .hero-c { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 2rem; max-width: 780px; margin: 0 auto; }
+  .hero-c-name { font-family: var(--font-secondary); font-size: clamp(38px, 6vw, 76px); line-height: 1.15; color: var(--fg); letter-spacing: -0.02em; }
+  .hero-c-sub { font-size: 14px; line-height: 1.9; color: rgba(var(--fg-rgb),0.45); margin-top: 2rem; max-width: 460px; }
+  .hero-c-meta { display: flex; gap: 2.5rem; margin-top: 5rem; flex-wrap: wrap; justify-content: center; }
+  .hero-c-meta div { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(var(--fg-rgb),0.3); }
+  .hero-c-meta span { display: block; font-size: 12px; color: var(--fg); margin-top: 0.4rem; letter-spacing: 0; text-transform: none; }
+</style>
+<div class="hero-c" id="identity">
+  <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:2.5rem">Brand kit, v1.0, {{MONTH_YEAR}}</div>
+  <div class="hero-c-name">{{BRAND_NAME}}</div>
+  <div class="hero-c-sub">{{POSITIONING_PARAGRAPH}}</div>
+  <div class="hero-c-meta">
+    <!-- REPEAT:HERO_META --><div>{{META_LABEL}}<span>{{META_VALUE}}</span></div><!-- /REPEAT:HERO_META -->
+  </div>
+</div>
+
+
+<!-- HERO D, colour block. Full-bleed accent panel, name reversed out.
+     Bold creator. Requires a saturated accent that white sits on legibly. -->
+<style>
+  .hero-d { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; background: var(--accent); padding: 0; }
+  .hero-d-inner { display: flex; flex-direction: column; justify-content: center; padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-d-name { font-weight: 800; font-size: clamp(56px, 11vw, 150px); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; color: var(--hero-d-ink); }
+  .hero-d-tag { font-size: clamp(18px, 2.4vw, 30px); font-weight: 600; color: var(--hero-d-ink); opacity: 0.75; margin-top: 1.5rem; max-width: 620px; line-height: 1.35; }
+  .hero-d-strip { background: var(--bg); padding: 1.75rem 3rem; display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+  .hero-d-strip div { font-size: 11px; color: rgba(var(--fg-rgb),0.4); letter-spacing: 0.05em; }
+  .hero-d-strip span { display: block; color: var(--fg); font-weight: 700; margin-top: 0.3rem; }
+</style>
+<div class="hero-d" id="identity">
+  <div class="hero-d-inner">
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--hero-d-ink);opacity:0.6;margin-bottom:2rem">Brand kit &amp; editing SOP, {{MONTH_YEAR}}</div>
+    <div class="hero-d-name">{{BRAND_NAME}}</div>
+    <div class="hero-d-tag">{{HERO_TAGLINE}}</div>
+  </div>
+  <div class="hero-d-strip">
+    <!-- REPEAT:HERO_META --><div>{{META_LABEL}}<span>{{META_VALUE}}</span></div><!-- /REPEAT:HERO_META -->
+  </div>
+</div>
+<!-- Set --hero-d-ink in :root to whichever of --bg or #FFFFFF is legible on the accent. -->
+
+
+<!-- HERO E, spec sheet. Metadata table, minimal display type.
+     Technical precision. Reads like documentation, which is the point. -->
+<style>
+  .hero-e { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 3rem; max-width: 1000px; margin: 0 auto; }
+  .hero-e-name { font-weight: 700; font-size: clamp(32px, 4.5vw, 58px); letter-spacing: -0.03em; color: var(--fg); line-height: 1.05; margin-bottom: 0.75rem; }
+  .hero-e-sub { font-family: var(--font-secondary); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 4rem; }
+  .hero-e-table { border-top: 1px solid rgba(var(--fg-rgb),0.12); }
+  .hero-e-row { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); }
+  .hero-e-key { font-family: var(--font-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(var(--fg-rgb),0.35); }
+  .hero-e-val { font-size: 13px; color: var(--fg); }
+</style>
+<div class="hero-e" id="identity">
+  <div class="hero-e-name">{{BRAND_NAME}}</div>
+  <div class="hero-e-sub">brand_kit_v1.0 — {{MONTH_YEAR}}</div>
+  <div class="hero-e-table">
+    <!-- REPEAT:HERO_META -->
+    <div class="hero-e-row"><div class="hero-e-key">{{META_LABEL}}</div><div class="hero-e-val">{{META_VALUE}}</div></div>
+    <!-- /REPEAT:HERO_META -->
+  </div>
+</div>
+
+
+<!-- ==========================================================
+     PALETTE DISPLAY VARIANTS — replace the .palette grid in section 02
+     ========================================================== -->
+
+<!-- PALETTE A, square swatch grid. Default in template.html. -->
+
+<!-- PALETTE B, full-width tonal bands. Best for tonal or low-contrast palettes
+     where square chips would look almost identical to each other. -->
+<style>
+  .palette-b { border-radius: var(--radius); overflow: hidden; }
+  .pb-band { display: flex; align-items: flex-end; justify-content: space-between; padding: 3rem 2rem 1.25rem; min-height: 150px; }
+  .pb-name { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pb-role { font-size: 11px; max-width: 320px; line-height: 1.55; opacity: 0.65; margin-top: 0.35rem; }
+  .pb-hex { font-family: var(--font-secondary); font-size: 12px; opacity: 0.7; }
+</style>
+<div class="palette-b">
+  <!-- REPEAT:SWATCH -->
+  <div class="pb-band" style="background:{{SWATCH_HEX}};color:{{SWATCH_INK}}">
+    <div><div class="pb-name">{{SWATCH_NAME}}</div><div class="pb-role">{{SWATCH_ROLE}}</div></div>
+    <div class="pb-hex">{{SWATCH_HEX}}</div>
+  </div>
+  <!-- /REPEAT:SWATCH -->
+</div>
+
+<!-- PALETTE C, proportional blocks. Shows how much of each colour to actually use,
+     which is more useful than four equal squares. Widths must total 100%. -->
+<style>
+  .palette-c { display: flex; height: 220px; border-radius: var(--radius); overflow: hidden; }
+  .pc-block { display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem; }
+  .pc-block div:first-child { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pc-block div:last-child { font-family: var(--font-secondary); font-size: 10px; opacity: 0.7; margin-top: 0.2rem; }
+</style>
+<div class="palette-c">
+  <!-- REPEAT:SWATCH -->
+  <div class="pc-block" style="background:{{SWATCH_HEX}};color:{{SWATCH_INK}};width:{{SWATCH_USAGE_PCT}}">
+    <div>{{SWATCH_NAME}}</div><div>{{SWATCH_HEX}} · {{SWATCH_USAGE_PCT}}</div>
+  </div>
+  <!-- /REPEAT:SWATCH -->
+</div>
+
+<!-- PALETTE D, spec table. Adds usage percentages and where each colour is banned.
+     Technical direction. -->
+<style>
+  .palette-d { border-top: 1px solid rgba(var(--fg-rgb),0.12); }
+  .pd-row { display: grid; grid-template-columns: 64px 1fr 110px 1fr; gap: 1.5rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(var(--fg-rgb),0.08); }
+  .pd-chip { width: 56px; height: 56px; border-radius: var(--radius); border: 1px solid rgba(var(--fg-rgb),0.12); }
+  .pd-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg); }
+  .pd-hex { font-family: var(--font-secondary); font-size: 12px; color: rgba(var(--fg-rgb),0.5); }
+  .pd-role { font-size: 12px; color: rgba(var(--fg-rgb),0.4); line-height: 1.6; }
+</style>
+<div class="palette-d">
+  <!-- REPEAT:SWATCH -->
+  <div class="pd-row">
+    <div class="pd-chip" style="background:{{SWATCH_HEX}}"></div>
+    <div><div class="pd-name">{{SWATCH_NAME}}</div></div>
+    <div class="pd-hex">{{SWATCH_HEX}}</div>
+    <div class="pd-role">{{SWATCH_ROLE}}</div>
+  </div>
+  <!-- /REPEAT:SWATCH -->
+</div>
+
+
+<!-- ==========================================================
+     GRAPHIC CARD VARIANTS — replace .template-card contents in section 04
+     ========================================================== -->
+
+<!-- CARDS A, bottom-left editorial. Default in template.html.
+     justify-content: flex-end, text-align: left. -->
+
+<!-- CARDS B, centred with wide margins. Studio minimal, soft premium. -->
+<style>
+  .template-card.cards-b { justify-content: center; align-items: center; text-align: center; padding: 3rem 2.5rem; }
+  .template-card.cards-b .tc-h { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .template-card.cards-b .tc-s { font-size: 22px; margin-top: 0.5em; }
+</style>
+
+<!-- CARDS C, type fills frame. Brutalist and bold creator.
+     Type is large enough to touch the edges. -->
+<style>
+  .template-card.cards-c { justify-content: flex-start; padding: 1.25rem; }
+  .template-card.cards-c .tc-h { font-size: clamp(22px, 4.5vw, 40px); line-height: 0.88; letter-spacing: -0.04em; font-weight: 900; }
+  .template-card.cards-c .tc-s { font-size: clamp(20px, 4vw, 34px); line-height: 0.95; }
+</style>
+
+
+<!-- ==========================================================
+     SECTION ORDER
+
+     template.html runs 01 identity → 02 colour → 03 type → 04 graphics →
+     05 editing SOP → 06 captions → 07 filming → 08 rules.
+
+     Reorder to put the user's most-used section early. A brand that is
+     90% short-form video should open on the editing SOP, not on colour.
+     A brand that is mostly static and print can drop 05 and 06 entirely.
+
+     Renumber the section-label text and the nav links to match. Do not leave
+     gaps in the numbering.
+     ========================================================== -->
